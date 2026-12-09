@@ -1,4 +1,4 @@
-package com.cphan.quicknotemvi.data.auth
+package com.cphan.quicknotemvi.data.auth.token
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences

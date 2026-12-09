@@ -19,9 +19,6 @@ interface SupabaseAuthApi {
     @POST("auth/v1/signup")
     suspend fun signUp(@Body credential: CredentialRequest): Response<AuthResponse>
 
-    @POST("auth/v1/token?grant_type=refresh_token")
-    suspend fun refreshToken(@Body refreshToken: RefreshTokenRequest): Response<AuthResponse>
-
     @POST("auth/v1/logout")
     suspend fun signOut(): Response<Unit>
 

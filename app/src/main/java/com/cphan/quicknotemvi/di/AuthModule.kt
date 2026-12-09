@@ -8,8 +8,8 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import com.cphan.quicknotemvi.data.auth.AuthRepository
 import com.cphan.quicknotemvi.data.auth.AuthRepositoryImpl
 import com.cphan.quicknotemvi.data.auth.SupabaseAuthApi
-import com.cphan.quicknotemvi.data.auth.TokenStore
-import com.cphan.quicknotemvi.data.auth.TokenStoreImpl
+import com.cphan.quicknotemvi.data.auth.token.TokenStore
+import com.cphan.quicknotemvi.data.auth.token.TokenStoreImpl
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

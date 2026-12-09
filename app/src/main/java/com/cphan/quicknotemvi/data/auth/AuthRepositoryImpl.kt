@@ -1,12 +1,12 @@
 package com.cphan.quicknotemvi.data.auth
 
+import com.cphan.quicknotemvi.data.auth.mapper.toSession
 import com.cphan.quicknotemvi.data.auth.model.AuthErrorResponse
-import com.cphan.quicknotemvi.data.auth.model.AuthResponse
 import com.cphan.quicknotemvi.data.auth.model.CredentialRequest
 import com.cphan.quicknotemvi.data.auth.model.NewPasswordRequest
 import com.cphan.quicknotemvi.data.auth.model.PasswordResetCodeRequest
 import com.cphan.quicknotemvi.data.auth.model.ResetPasswordRequest
-import com.cphan.quicknotemvi.data.auth.model.Session
+import com.cphan.quicknotemvi.data.auth.token.TokenStore
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -105,16 +105,6 @@ class AuthRepositoryImpl @Inject constructor(
                 tokenStore.clear()
             }
         }
-    }
-
-    private fun AuthResponse.toSession(): Session {
-        return Session(
-            accessToken = accessToken,
-            refreshToken = refreshToken,
-            expiresAt = expiresAt,
-            userId = user.id,
-            email = user.email
-        )
     }
 
     private fun Response<*>.toAuthError(fallback: AuthError = AuthError.Unknown): AuthError {
